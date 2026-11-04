@@ -1,0 +1,108 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #6a737d;
+  --line: #e5e7eb;
+  --card: #f7f8fa;
+  --accent: #1c7ed6;
+  --accent-fg: #ffffff;
+  --ok: #2f9e44;
+  --err: #c92a2a;
+  --mark: #fff3bf;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1f22;
+    --fg: #e6e6e6;
+    --muted: #9aa0a6;
+    --line: #34363a;
+    --card: #2a2c30;
+    --accent: #4dabf7;
+    --accent-fg: #0b1620;
+    --ok: #69db7c;
+    --err: #ff8787;
+    --mark: #5c4a00;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+h1 { font-size: 16px; margin: 0; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+button {
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; }
+button.danger { color: var(--err); border-color: var(--err); }
+a { color: var(--accent); }
+kbd, code {
+  font: 12px ui-monospace, Consolas, monospace;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.status { font-size: 13px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* 彈出視窗 */
+body.popup { width: 360px; }
+.popup header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 12px 14px 8px; border-bottom: 1px solid var(--line);
+}
+.count { color: var(--muted); font-size: 12px; }
+.notice { margin: 10px 14px 0; padding: 8px 10px; border-radius: 6px; background: var(--mark); font-size: 13px; }
+#list { list-style: none; margin: 0; padding: 4px 0; max-height: 360px; overflow-y: auto; }
+#list li { padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 8px; }
+.word { font-weight: 600; font-size: 15px; }
+.src { color: var(--muted); font-size: 12px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.del { border: none; background: transparent; color: var(--muted); font-size: 16px; padding: 0 4px; line-height: 1; }
+.del:hover { color: var(--err); }
+.sentence { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sentence b { color: var(--fg); background: var(--mark); font-weight: 600; border-radius: 2px; }
+.empty { text-align: center; color: var(--muted); padding: 22px 14px; margin: 0; font-size: 13px; }
+.popup .status { padding: 0 14px; min-height: 0; }
+.popup .status:not(:empty) { padding: 8px 14px; }
+.popup footer { display: flex; align-items: center; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+.popup footer .link { margin-left: auto; font-size: 13px; }
+
+/* 設定頁 */
+body.options main { max-width: 640px; margin: 0 auto; padding: 28px 16px 40px; }
+.options h1 { font-size: 20px; margin-bottom: 18px; }
+.options section, .options details { margin-bottom: 22px; }
+.options ol { padding-left: 20px; margin: 4px 0 10px; }
+.options label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+.options input {
+  width: 100%; font: 13px ui-monospace, Consolas, monospace; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg);
+}
+.inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.inline input { flex: 1; min-width: 200px; }
+summary { cursor: pointer; color: var(--muted); }
+
+/* 設定頁：欄位表與檢查結果 */
+table.cols { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 6px; }
+table.cols th, table.cols td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+table.cols th { background: var(--card); font-weight: 600; }
+.colcheck { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; }
+.colcheck li.ok { color: var(--ok); }
+.colcheck li.skip { color: var(--muted); }

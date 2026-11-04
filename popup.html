@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>單字收集器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header>
+    <h1>單字收集器</h1>
+    <span id="count" class="count">0 個待上傳</span>
+  </header>
+
+  <div id="setup" class="notice" hidden>
+    還沒連上 Notion。<a href="#" id="openOptions">到設定頁完成設定</a>
+  </div>
+
+  <ul id="list"></ul>
+  <p id="empty" class="empty">
+    反白不熟的單字，按右鍵選「加入單字庫」<br>或按 <kbd id="shortcut">Alt+Shift+W</kbd>
+  </p>
+
+  <div id="status" class="status" role="status"></div>
+
+  <footer>
+    <button id="upload" class="primary" disabled>上傳到 Notion</button>
+    <button id="clear" class="ghost" disabled>全部清除</button>
+    <a href="#" id="settings" class="link">設定</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

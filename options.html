@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>單字收集器 設定</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+  <main>
+    <h1>單字收集器 設定</h1>
+
+    <section>
+      <h2>1. 準備單字資料庫</h2>
+      <p>在 Notion 建一個資料庫（表格），建議包含下列欄位。欄位名稱要一字不差；沒有的欄位會自動略過，只有標題欄是必要的。</p>
+      <table class="cols">
+        <thead><tr><th>欄位名稱</th><th>類型</th><th>寫入內容</th></tr></thead>
+        <tbody>
+          <tr><td>（標題欄，名稱不拘）</td><td>標題</td><td>單字</td></tr>
+          <tr><td>狀態</td><td>選擇</td><td>待整理</td></tr>
+          <tr><td>原文句子</td><td>文字</td><td>反白時所在的句子</td></tr>
+          <tr><td>網址</td><td>網址</td><td>文章網址</td></tr>
+          <tr><td>熟悉度</td><td>選擇</td><td>🔴 陌生</td></tr>
+          <tr><td>複習次數</td><td>數字</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. 建立 Notion 整合並取得金鑰</h2>
+      <ol>
+        <li>到 <b>notion.so/profile/integrations</b>，按「新增整合」，類型選「內部」。</li>
+        <li>功能只勾「讀取內容」「插入內容」；使用者資訊選「無」。</li>
+        <li>在整合的「存取權限」裡只選你的單字資料庫。</li>
+        <li>複製「內部整合密鑰」（ntn_ 開頭），貼到下方。</li>
+      </ol>
+      <label for="token">Notion 金鑰</label>
+      <div class="inline">
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="ntn_…">
+        <button id="toggle" class="ghost" type="button">顯示</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 貼上單字資料庫的網址</h2>
+      <p class="muted">在 Notion 打開資料庫 → 右上角「⋯」→「複製連結」。</p>
+      <label for="dburl">單字資料庫網址</label>
+      <input id="dburl" type="text" spellcheck="false" placeholder="https://www.notion.so/…">
+    </section>
+
+    <section>
+      <h2>4. 測試連線</h2>
+      <div class="inline">
+        <button id="save" class="primary">儲存並測試連線</button>
+        <span id="result" class="status" role="status"></span>
+      </div>
+      <ul id="cols" class="colcheck"></ul>
+    </section>
+
+    <section>
+      <h2>快捷鍵</h2>
+      <p>目前：<kbd id="shortcut">Alt+Shift+W</kbd>。要更改，在網址列輸入
+      <code>chrome://extensions/shortcuts</code>（Edge 是 <code>edge://extensions/shortcuts</code>）。</p>
+    </section>
+
+    <p class="muted small">金鑰只存在這台電腦的瀏覽器裡（不會同步到 Google／Microsoft 帳號），擴充功能只會連線到 api.notion.com。</p>
+  </main>
+  <script src="notion.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
